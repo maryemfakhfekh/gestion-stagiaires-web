@@ -1,0 +1,305 @@
+<div class="candidatures-page">
+  <div class="c-wrap">
+
+    <!-- ══ HERO ══ -->
+    <div class="c-hero">
+      <div class="c-hero-left">
+        <h1 class="c-hero-title">Gestion des <span class="c-hero-accent">Candidatures</span></h1>
+        <p class="c-hero-desc">Consultez et traitez les candidatures déposées pour vos offres de stage</p>
+      </div>
+    </div>
+
+    <!-- ══ KPI ══ -->
+    <div class="c-stats-banner">
+
+      <div class="c-kpi-card">
+        <div class="c-kpi-top">
+          <span class="c-kpi-label">Total</span>
+          <div class="c-kpi-icon orange">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+        </div>
+        <div class="c-kpi-value">{{ candidatures.length }}</div>
+        <div class="c-kpi-trend orange">Candidatures reçues</div>
+      </div>
+
+      <div class="c-kpi-card">
+        <div class="c-kpi-top">
+          <span class="c-kpi-label">En attente</span>
+          <div class="c-kpi-icon yellow">
+            <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </div>
+        <div class="c-kpi-value">{{ totalEnAttente }}</div>
+        <div class="c-kpi-trend yellow">À traiter</div>
+      </div>
+
+      <div class="c-kpi-card">
+        <div class="c-kpi-top">
+          <span class="c-kpi-label">Acceptées</span>
+          <div class="c-kpi-icon green">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+        </div>
+        <div class="c-kpi-value">{{ totalAcceptees }}</div>
+        <div class="c-kpi-trend green">Candidats retenus</div>
+      </div>
+
+      <div class="c-kpi-card">
+        <div class="c-kpi-top">
+          <span class="c-kpi-label">Refusées</span>
+          <div class="c-kpi-icon red">
+            <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+        </div>
+        <div class="c-kpi-value">{{ totalRefusees }}</div>
+        <div class="c-kpi-trend red">Non retenues</div>
+      </div>
+
+    </div>
+
+    <!-- ══ CONTROLES ══ -->
+    <div class="c-controls">
+      <div class="c-search">
+        <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          class="c-search-input"
+          type="text"
+          placeholder="Rechercher un candidat, email, offre..."
+          [(ngModel)]="recherche"
+          (input)="onRecherche()"
+        />
+      </div>
+      <div class="c-ctrl-sep"></div>
+      <div class="c-filters">
+        <button class="c-filter-btn" [class.c-filter-btn--on]="filtreStatut === 'tous'"       (click)="filtreStatut = 'tous';       onFiltreChange()">Tous</button>
+        <button class="c-filter-btn" [class.c-filter-btn--on]="filtreStatut === 'en_attente'" (click)="filtreStatut = 'en_attente'; onFiltreChange()">En attente</button>
+        <button class="c-filter-btn" [class.c-filter-btn--on]="filtreStatut === 'acceptee'"   (click)="filtreStatut = 'acceptee';   onFiltreChange()">Acceptées</button>
+        <button class="c-filter-btn" [class.c-filter-btn--on]="filtreStatut === 'refusee'"    (click)="filtreStatut = 'refusee';    onFiltreChange()">Refusées</button>
+      </div>
+      <div class="c-ctrl-sep"></div>
+      <select class="c-filter-btn" [(ngModel)]="filtreOffre" (change)="onFiltreChange()" style="cursor:pointer; padding: 5px 12px;">
+        <option value="tous">Toutes les offres</option>
+        <option *ngFor="let offre of offresDisponibles" [value]="offre">{{ offre }}</option>
+      </select>
+      <span class="c-results-count">{{ candidaturesFiltrees.length }} résultat(s)</span>
+    </div>
+
+    <!-- ══ TABLEAU ══ -->
+    <div class="c-table-wrap">
+
+      <div class="c-loading" *ngIf="isLoading">
+        <div class="c-spinner"></div>
+      </div>
+
+      <div class="c-empty" *ngIf="!isLoading && candidaturesFiltrees.length === 0">
+        <div class="c-empty-ico">
+          <svg width="28" height="28" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div class="c-empty-title">Aucune candidature trouvée</div>
+        <div class="c-empty-sub">Modifiez vos filtres ou attendez de nouvelles candidatures.</div>
+      </div>
+
+      <div class="c-thead" *ngIf="!isLoading && candidaturesFiltrees.length > 0">
+        <div class="c-th c-td--num">#</div>
+        <div class="c-th">Candidat</div>
+        <div class="c-th">Contact</div>
+        <div class="c-th">Université</div>
+        <div class="c-th">Offre postulée</div>
+        <div class="c-th">Statut</div>
+        <div class="c-th" style="justify-content:flex-end">Actions</div>
+      </div>
+
+      <div class="c-tbody" *ngIf="!isLoading && candidaturesFiltrees.length > 0">
+        <div class="c-row" *ngFor="let c of candidaturesFiltrees; let i = index">
+
+          <div class="c-row-accent" [ngClass]="'c-row-accent--' + c.statut"></div>
+
+          <div class="c-td c-td--num"><div class="c-idx">{{ i + 1 }}</div></div>
+
+          <div class="c-td c-td--candidat">
+            <div class="c-avatar">{{ getInitiales(c.candidat.nom, c.candidat.prenom) }}</div>
+            <div class="c-candidat-info">
+              <span class="c-candidat-nom">{{ c.candidat.prenom }} {{ c.candidat.nom }}</span>
+              <span class="c-candidat-spec">{{ c.candidat.specialite }}</span>
+            </div>
+          </div>
+
+          <div class="c-td c-td--contact">
+            <span class="c-contact-email">{{ c.candidat.email }}</span>
+            <span class="c-contact-tel">{{ c.candidat.telephone }}</span>
+          </div>
+
+          <div class="c-td c-td--univ">
+            <span class="c-univ-nom">{{ c.candidat.universite }}</span>
+            <span class="c-univ-niveau">{{ c.candidat.niveau }}</span>
+          </div>
+
+          <div class="c-td c-td--offre">
+            <span class="c-offre-titre">{{ c.offre.titre }}</span>
+            <div class="c-offre-tags">
+              <span class="c-tag c-tag--domaine">{{ c.offre.domaine }}</span>
+              <span class="c-tag c-tag--type">{{ c.offre.type }}</span>
+            </div>
+          </div>
+
+          <div class="c-td">
+            <span class="c-statut-badge" [ngClass]="getStatutClass(c.statut)">
+              <span class="c-statut-dot"></span>
+              {{ getStatutLabel(c.statut) }}
+            </span>
+          </div>
+
+          <div class="c-td c-td--actions">
+            <button class="c-btn-voir" (click)="voirDetails(c)">
+              <svg width="13" height="13" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Voir
+            </button>
+            <a [href]="c.cvUrl" target="_blank" class="c-act" title="CV">
+              <svg width="14" height="14" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+            <button *ngIf="c.statut === 'en_attente'" class="c-act c-act--accept" title="Accepter" (click)="changerStatut(c.id, 'acceptee')">
+              <svg width="14" height="14" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button *ngIf="c.statut === 'en_attente'" class="c-act c-act--refuse" title="Refuser" (click)="changerStatut(c.id, 'refusee')">
+              <svg width="14" height="14" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="c-tfoot" *ngIf="!isLoading && candidaturesFiltrees.length > 0">
+        <div class="c-tfoot-txt">Affichage de <strong>{{ candidaturesFiltrees.length }}</strong> / <strong>{{ candidatures.length }}</strong> candidatures</div>
+        <div class="c-tfoot-legend">
+          <div class="c-leg-item"><span class="c-leg-dot c-leg-dot--yellow"></span> En attente</div>
+          <div class="c-leg-item"><span class="c-leg-dot c-leg-dot--green"></span> Acceptée</div>
+          <div class="c-leg-item"><span class="c-leg-dot c-leg-dot--red"></span> Refusée</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="c-modal-overlay" *ngIf="candidatureSelectionnee" (click)="fermerModal()">
+  <div class="c-modal" (click)="$event.stopPropagation()">
+
+    <!-- ── Hero orange plein ── -->
+    <div class="c-modal-hero" *ngIf="candidatureSelectionnee">
+
+      <!-- Bouton fermer -->
+      <button class="c-modal-close" (click)="fermerModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Avatar + infos -->
+      <div class="c-modal-hero-content">
+        <div class="c-modal-avatar-lg">
+          {{ getInitiales(candidatureSelectionnee.candidat.nom, candidatureSelectionnee.candidat.prenom) }}
+        </div>
+        <div class="c-modal-hero-info">
+          <h2 class="c-modal-hero-nom">{{ candidatureSelectionnee.candidat.prenom }} {{ candidatureSelectionnee.candidat.nom }}</h2>
+          <p class="c-modal-hero-spec">{{ candidatureSelectionnee.candidat.specialite }} · {{ candidatureSelectionnee.candidat.universite }}</p>
+          <div class="c-modal-hero-badges">
+            <span class="c-modal-hero-niveau">{{ candidatureSelectionnee.candidat.niveau }}</span>
+            <span class="c-statut-badge-hero" [ngClass]="'c-statut-badge-hero--' + candidatureSelectionnee.statut">
+              <span class="c-statut-dot-hero"></span>
+              {{ getStatutLabel(candidatureSelectionnee.statut) }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Body ── -->
+    <div class="c-modal-body" *ngIf="candidatureSelectionnee">
+
+      <div class="c-modal-grid">
+
+        <!-- Card bleue -->
+        <div class="c-modal-card c-modal-card--blue">
+          <h4 class="c-modal-card-title">
+            <div class="c-modal-card-ico c-modal-card-ico--blue">
+              <svg width="13" height="13" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            Informations personnelles
+          </h4>
+          <div class="c-info-row">
+            <span class="c-info-label">Email</span>
+            <span class="c-info-value">{{ candidatureSelectionnee.candidat.email }}</span>
+          </div>
+          <div class="c-info-row">
+            <span class="c-info-label">Téléphone</span>
+            <span class="c-info-value">{{ candidatureSelectionnee.candidat.telephone }}</span>
+          </div>
+          <div class="c-info-row">
+            <span class="c-info-label">Université</span>
+            <span class="c-info-value">{{ candidatureSelectionnee.candidat.universite }}</span>
+          </div>
+          <div class="c-info-row">
+            <span class="c-info-label">Niveau</span>
+            <span class="c-info-value">{{ candidatureSelectionnee.candidat.niveau }}</span>
+          </div>
+        </div>
+
+        <!-- Card orange -->
+        <div class="c-modal-card c-modal-card--orange">
+          <h4 class="c-modal-card-title">
+            <div class="c-modal-card-ico c-modal-card-ico--orange">
+              <svg width="13" height="13" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            Offre postulée
+          </h4>
+          <div class="c-info-row">
+            <span class="c-info-label">Titre</span>
+            <span class="c-info-value c-info-value--orange">{{ candidatureSelectionnee.offre.titre }}</span>
+          </div>
+          <div class="c-info-row">
+            <span class="c-info-label">Domaine</span>
+            <span class="c-tag c-tag--domaine">{{ candidatureSelectionnee.offre.domaine }}</span>
+          </div>
+          <div class="c-info-row">
+            <span class="c-info-label">Type</span>
+            <span class="c-tag c-tag--type">{{ candidatureSelectionnee.offre.type }}</span>
+          </div>
+          <div class="c-info-row">
+            <span class="c-info-label">Déposé le</span>
+            <span class="c-info-value">{{ candidatureSelectionnee.dateDepot | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <!-- Card verte -->
+        <div class="c-modal-card c-modal-card--green c-modal-card--full" *ngIf="candidatureSelectionnee.lettreMotivation">
+          <h4 class="c-modal-card-title">
+            <div class="c-modal-card-ico c-modal-card-ico--green">
+              <svg width="13" height="13" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            Lettre de motivation
+          </h4>
+          <p class="c-lettre-text">{{ candidatureSelectionnee.lettreMotivation }}</p>
+        </div>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="c-modal-actions">
+        <a [href]="candidatureSelectionnee.cvUrl" target="_blank" class="c-btn-modal c-btn-modal--cv">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Voir le CV
+        </a>
+        <button *ngIf="candidatureSelectionnee.statut !== 'acceptee'" class="c-btn-modal c-btn-modal--accept" (click)="changerStatut(candidatureSelectionnee.id, 'acceptee')">
+          <svg width="15" height="15" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Accepter
+        </button>
+        <button *ngIf="candidatureSelectionnee.statut !== 'refusee'" class="c-btn-modal c-btn-modal--refuse" (click)="changerStatut(candidatureSelectionnee.id, 'refusee')">
+          <svg width="15" height="15" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Refuser
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,216 @@
+<!-- profil.html -->
+<div class="profil-wrapper">
+  <div class="profil-inner">
+
+    <!-- ══ TOPBAR ══ -->
+    <div class="profil-topbar">
+      <button class="profil-back-btn" (click)="retour.emit()">
+        <svg width="13" height="13" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Retour
+      </button>
+      <div class="profil-topbar-chip">
+        <span class="profil-pulse"></span>
+        Mon profil
+      </div>
+    </div>
+
+    <!-- ══ HEADER IDENTITÉ ══ -->
+    <div class="profil-header">
+
+      <!-- Avatar -->
+      <label class="profil-avatar-wrap" title="Changer la photo">
+        <div class="profil-avatar">
+          <img *ngIf="avatarPreview" [src]="avatarPreview" alt="Photo"/>
+          <span class="profil-avatar-initials" *ngIf="!avatarPreview">{{ initiales }}</span>
+          <div class="profil-avatar-overlay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="profil-avatar-cam">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <input type="file" class="profil-avatar-input" accept="image/*" (change)="onAvatarChange($event)"/>
+      </label>
+
+      <!-- Infos -->
+      <div class="profil-header-info">
+        <div class="profil-header-name">{{ profil.nomComplet }}</div>
+        <div class="profil-header-email">{{ profil.email }}</div>
+        <div class="profil-header-badges">
+          <span class="profil-hbadge profil-hbadge--orange">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+            </svg>
+            {{ profil.role }}
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ CARTE INFOS PERSONNELLES ══ -->
+    <div class="profil-card">
+      <div class="profil-card-head">
+        <div class="profil-card-head-left">
+          <div class="profil-card-head-ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="profil-card-title">Informations personnelles</div>
+            <div class="profil-card-sub">Gérez vos données de profil</div>
+          </div>
+        </div>
+        <button class="profil-edit-btn" (click)="toggleEdit()" *ngIf="!editMode">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Modifier
+        </button>
+      </div>
+
+      <div class="profil-card-body">
+
+        <!-- MODE LECTURE -->
+        <div class="profil-fields-col" *ngIf="!editMode">
+
+          <div class="profil-field-item">
+            <div class="profil-field-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="profil-field-text">
+              <span class="profil-field-lbl">Nom complet</span>
+              <span class="profil-field-val">{{ profil.nomComplet }}</span>
+            </div>
+          </div>
+
+          <div class="profil-field-item">
+            <div class="profil-field-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="profil-field-text">
+              <span class="profil-field-lbl">Adresse email</span>
+              <span class="profil-field-val">{{ profil.email }}</span>
+            </div>
+          </div>
+
+          <div class="profil-field-item">
+            <div class="profil-field-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8a16 16 0 006.29 6.29l1.14-1.14a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </div>
+            <div class="profil-field-text">
+              <span class="profil-field-lbl">Téléphone</span>
+              <span class="profil-field-val">{{ profil.telephone || '—' }}</span>
+            </div>
+          </div>
+
+          <div class="profil-field-item">
+            <div class="profil-field-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+              </svg>
+            </div>
+            <div class="profil-field-text">
+              <span class="profil-field-lbl">Rôle</span>
+              <span class="profil-field-val">{{ profil.role }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MODE ÉDITION -->
+        <div class="profil-edit-col" *ngIf="editMode">
+
+          <div class="profil-edit-field">
+            <label class="profil-edit-label">Nom complet</label>
+            <div class="profil-input-wrap">
+              <span class="profil-input-ico">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <input class="profil-input" [(ngModel)]="editData.nomComplet" placeholder="Nom complet"/>
+            </div>
+          </div>
+
+          <div class="profil-edit-field">
+            <label class="profil-edit-label">Adresse email</label>
+            <div class="profil-input-wrap">
+              <span class="profil-input-ico">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input class="profil-input" type="email" [(ngModel)]="editData.email" placeholder="Email"/>
+            </div>
+          </div>
+
+          <div class="profil-edit-field">
+            <label class="profil-edit-label">Téléphone</label>
+            <div class="profil-input-wrap">
+              <span class="profil-input-ico">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8a16 16 0 006.29 6.29l1.14-1.14a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </span>
+              <input class="profil-input" [(ngModel)]="editData.telephone" placeholder="+216 XX XXX XXX"/>
+            </div>
+          </div>
+
+          <div class="profil-edit-field">
+            <label class="profil-edit-label">Rôle</label>
+            <div class="profil-input-wrap">
+              <span class="profil-input-ico">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2"/>
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+                </svg>
+              </span>
+              <input class="profil-input" [(ngModel)]="editData.role" placeholder="Rôle"/>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer édition -->
+        <div class="profil-edit-footer" *ngIf="editMode">
+          <button class="profil-btn-cancel" (click)="cancelEdit()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            Annuler
+          </button>
+          <button class="profil-btn-save" (click)="saveEdit()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Enregistrer les modifications
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,268 @@
+<div class="dash-wrapper">
+
+  <!-- HEADER -->
+  <div class="dash-page-header">
+    <div>
+      <h1 class="dash-page-title">Tableau de bord RH</h1>
+      <p class="dash-page-sub">Gestion des candidatures et des sujets de stage</p>
+    </div>
+  </div>
+
+  <!-- KPI RÉELS -->
+  <div class="dash-kpi-grid">
+
+    <div class="dash-kpi-card">
+      <div class="dash-kpi-top">
+        <span class="dash-kpi-label">Total candidatures</span>
+        <div class="dash-kpi-icon orange">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+      </div>
+      <span class="dash-kpi-value">{{ candidaturesCount }}</span>
+      <div class="dash-kpi-sub-row">
+        <span class="chip chip-orange">{{ candidaturesEnAttente }} en attente</span>
+        <span class="chip chip-green">{{ candidaturesAcceptees }} acceptées</span>
+        <span class="chip chip-red">{{ candidaturesRefusees }} refusées</span>
+      </div>
+    </div>
+
+    <div class="dash-kpi-card">
+      <div class="dash-kpi-top">
+        <span class="dash-kpi-label">En attente de traitement</span>
+        <div class="dash-kpi-icon yellow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+      </div>
+      <span class="dash-kpi-value">{{ candidaturesEnAttente }}</span>
+      <span class="dash-kpi-trend yellow">À traiter</span>
+    </div>
+
+    <div class="dash-kpi-card">
+      <div class="dash-kpi-top">
+        <span class="dash-kpi-label">Sujets de stage publiés</span>
+        <div class="dash-kpi-icon blue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+        </div>
+      </div>
+      <span class="dash-kpi-value">{{ totalOffres }}</span>
+      <span class="dash-kpi-trend blue">{{ disponiblesCount }} disponibles</span>
+    </div>
+
+    <div class="dash-kpi-card">
+      <div class="dash-kpi-top">
+        <span class="dash-kpi-label">CV déposés</span>
+        <div class="dash-kpi-icon green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="12 18 12 12"/><polyline points="9 15 12 12 15 15"/></svg>
+        </div>
+      </div>
+      <span class="dash-kpi-value">{{ candidaturesCount }}</span>
+      <span class="dash-kpi-trend green">PDF reçus</span>
+    </div>
+
+  </div>
+
+  <!-- ALERTES + TABLEAU CANDIDATURES RÉELLES -->
+  <div class="dash-mid-row">
+
+    <!-- Alertes dynamiques -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <h3>🔔 Alertes</h3>
+        <span class="badge-count">{{ candidaturesEnAttente }}</span>
+      </div>
+      <div class="dash-alerts">
+        <div class="alert-item orange" *ngIf="candidaturesEnAttente > 0">
+          <div class="alert-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+          <div>
+            <p class="alert-title">{{ candidaturesEnAttente }} candidature(s) en attente</p>
+            <p class="alert-time">À traiter</p>
+          </div>
+        </div>
+        <div class="alert-item green" *ngIf="candidaturesAcceptees > 0">
+          <div class="alert-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <p class="alert-title">{{ candidaturesAcceptees }} candidature(s) acceptée(s)</p>
+            <p class="alert-time">Ce semestre</p>
+          </div>
+        </div>
+        <div class="alert-item red" *ngIf="candidaturesRefusees > 0">
+          <div class="alert-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          <div>
+            <p class="alert-title">{{ candidaturesRefusees }} candidature(s) refusée(s)</p>
+            <p class="alert-time">Ce semestre</p>
+          </div>
+        </div>
+        <div class="alert-item blue" *ngIf="totalOffres > 0">
+          <div class="alert-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div>
+            <p class="alert-title">{{ totalOffres }} sujet(s) publiés</p>
+            <p class="alert-time">{{ disponiblesCount }} ouverts aux candidatures</p>
+          </div>
+        </div>
+        <div class="alert-empty" *ngIf="candidaturesCount === 0 && totalOffres === 0">
+          <p>Aucune activité pour le moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dernières candidatures RÉELLES -->
+    <div class="dash-card dash-card-grow">
+      <div class="dash-card-header">
+        <h3>Dernières candidatures</h3>
+        <span class="link-btn" (click)="goCandidatures.emit()">Voir tout →</span>
+      </div>
+
+      <!-- Pas de données -->
+      <div class="empty-state" *ngIf="dernieresCandidatures.length === 0">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <p>Aucune candidature déposée pour l'instant.</p>
+      </div>
+
+      <!-- Tableau réel -->
+      <table class="cand-table" *ngIf="dernieresCandidatures.length > 0">
+        <thead>
+        <tr>
+          <th>Candidat</th>
+          <th>Sujet choisi</th>
+          <th>Filière</th>
+          <th>Statut</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let c of dernieresCandidatures">
+          <td>
+            <div class="cand-name">
+              <div class="cand-avatar" [style.background]="getAvatarColor(c.nom)">
+                {{ getInitials(c.nom) }}
+              </div>
+              {{ c.nom }}
+            </div>
+          </td>
+          <td class="cand-sujet">{{ c.sujet }}</td>
+          <td><span class="chip chip-blue">{{ c.filiere }}</span></td>
+          <td>
+              <span class="status-badge"
+                    [class.status-wait]="c.statut === 'EN_ATTENTE'"
+                    [class.status-ok]="c.statut === 'ACCEPTEE'"
+                    [class.status-no]="c.statut === 'REFUSEE'">
+                {{ c.statut === 'EN_ATTENTE' ? 'En attente' : c.statut === 'ACCEPTEE' ? 'Acceptée' : 'Refusée' }}
+              </span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- SUJETS + REPARTITION + ACTIVITE -->
+  <div class="dash-bottom-row">
+
+    <!-- Sujets réels -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <h3>Sujets de stage</h3>
+        <span class="link-btn" (click)="goList.emit()">Gérer →</span>
+      </div>
+      <div class="sujets-list" *ngIf="offres.length > 0">
+        <div class="sujet-item" *ngFor="let o of offres | slice:0:4">
+          <div class="sujet-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="sujet-info">
+            <span class="sujet-titre">{{ o.titre }}</span>
+            <div class="sujet-tags">
+              <span class="chip chip-blue" style="font-size:10px">{{ o.filiereCible }}</span>
+              <span class="chip chip-orange" style="font-size:10px">{{ o.cycleCible }}</span>
+            </div>
+          </div>
+          <span class="sujet-dispo" [class.green]="o.estDisponible" [class.gray]="!o.estDisponible">
+            {{ o.estDisponible ? 'Ouvert' : 'Fermé' }}
+          </span>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="offres.length === 0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <p>Aucun sujet publié.</p>
+      </div>
+    </div>
+
+    <!-- Répartition candidatures par statut (réelle) -->
+    <div class="dash-card">
+      <div class="dash-card-header"><h3>Répartition candidatures</h3></div>
+      <div class="stat-section">
+        <div class="stat-bar-item">
+          <span>En attente</span>
+          <div class="stat-bar">
+            <div class="stat-fill orange"
+                 [style.width.%]="candidaturesCount > 0 ? (candidaturesEnAttente / candidaturesCount * 100) : 0">
+            </div>
+          </div>
+          <strong>{{ candidaturesEnAttente }}</strong>
+        </div>
+        <div class="stat-bar-item">
+          <span>Acceptées</span>
+          <div class="stat-bar">
+            <div class="stat-fill green"
+                 [style.width.%]="candidaturesCount > 0 ? (candidaturesAcceptees / candidaturesCount * 100) : 0">
+            </div>
+          </div>
+          <strong>{{ candidaturesAcceptees }}</strong>
+        </div>
+        <div class="stat-bar-item">
+          <span>Refusées</span>
+          <div class="stat-bar">
+            <div class="stat-fill red"
+                 [style.width.%]="candidaturesCount > 0 ? (candidaturesRefusees / candidaturesCount * 100) : 0">
+            </div>
+          </div>
+          <strong>{{ candidaturesRefusees }}</strong>
+        </div>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <p class="stat-label">Sujets disponibles</p>
+      <div class="stat-bar-item">
+        <span>Ouverts</span>
+        <div class="stat-bar">
+          <div class="stat-fill blue"
+               [style.width.%]="totalOffres > 0 ? (disponiblesCount / totalOffres * 100) : 0">
+          </div>
+        </div>
+        <strong>{{ disponiblesCount }}</strong>
+      </div>
+      <div class="stat-bar-item">
+        <span>Fermés</span>
+        <div class="stat-bar">
+          <div class="stat-fill gray"
+               [style.width.%]="totalOffres > 0 ? ((totalOffres - disponiblesCount) / totalOffres * 100) : 0">
+          </div>
+        </div>
+        <strong>{{ totalOffres - disponiblesCount }}</strong>
+      </div>
+    </div>
+
+    <!-- Activité -->
+    <div class="dash-card">
+      <div class="dash-card-header"><h3>Activité récente</h3></div>
+      <div class="dash-activity" *ngIf="dernieresCandidatures.length > 0">
+        <div class="activity-item" *ngFor="let c of dernieresCandidatures">
+          <div class="activity-dot"
+               [class.orange]="c.statut === 'EN_ATTENTE'"
+               [class.green]="c.statut === 'ACCEPTEE'"
+               [class.red]="c.statut === 'REFUSEE'">
+          </div>
+          <div class="activity-text">
+            <span class="activity-title">Candidature — {{ c.nom }}</span>
+            <span class="activity-time">{{ c.sujet }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="dernieresCandidatures.length === 0">
+        <p>Aucune activité récente.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
